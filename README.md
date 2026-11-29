@@ -2,7 +2,7 @@
 
 `ghcr.io/imagehaus/miner`: the NVIDIA CUDA 12.4.1 runtime (Ubuntu 22.04) with
 [SRBMiner-Multi](https://github.com/doktor83/SRBMiner-Multi) 3.9.1 preinstalled at
-`/usr/local/bin/srbminer`, plus `curl`, `wget` and `ca-certificates`. The release tarball is
+`/opt/pearl/SRBMiner-Multi-3-9-1/SRBMiner-MULTI` (linked as `/usr/local/bin/srbminer`), plus `curl`, `wget` and `ca-certificates`. The release tarball is
 checked against a pinned md5 at build time. The image has no entrypoint and no configuration:
 the container's command and environment supply the pool and wallet.
 

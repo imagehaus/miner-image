@@ -10,13 +10,14 @@ RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends curl wget ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
-# Fetched once at build time and checked against the pinned md5.
-RUN cd /opt \
+# Fetched once at build time and checked against the pinned md5. Kept outside /tmp,
+# which a host may mount fresh over the image's.
+RUN mkdir -p /opt/pearl && cd /opt/pearl \
  && curl -fsSL -o srb.tgz "https://github.com/doktor83/SRBMiner-Multi/releases/download/${SRB_VERSION}/${SRB_DIR}-Linux.tar.gz" \
  && echo "${SRB_MD5}  srb.tgz" | md5sum -c - \
  && tar xzf srb.tgz && rm srb.tgz \
- && ln -s "/opt/${SRB_DIR}/SRBMiner-MULTI" /usr/local/bin/srbminer \
- && srbminer --help >/dev/null 2>&1 || test -x "/opt/${SRB_DIR}/SRBMiner-MULTI"
+ && test -x "/opt/pearl/${SRB_DIR}/SRBMiner-MULTI" \
+ && ln -s "/opt/pearl/${SRB_DIR}/SRBMiner-MULTI" /usr/local/bin/srbminer
 
 LABEL org.opencontainers.image.source="https://github.com/imagehaus/miner-image" \
       org.opencontainers.image.description="CUDA 12.4.1 runtime with SRBMiner-Multi 3.9.1 preinstalled" \
